@@ -104,7 +104,7 @@
       { name: "PHP & CodeIgniter", level: 5, category: "Backend", note: "Dipakai untuk Payroll Management System klien PT PELNI." },
       { name: "Laravel", level: 4, category: "Backend", note: "Leave Management API: hari kerja, saldo cuti, penguncian baris, CI." },
       { name: "Yii2", level: 3, category: "Backend" },
-      { name: "Node.js & NestJS", level: 4, category: "Backend", note: "Backend aplikasi ticketing klien PT PELNI." },
+      { name: "Node.js & NestJS", level: 4, category: "Backend", note: "Backend aplikasi ticketing klien PT PELNI; Core Banking API (ledger, idempotensi, konkurensi)." },
       { name: "TypeScript", level: 4, category: "Backend" },
       { name: "Python (FastAPI, Django)", level: 3, category: "Backend", note: "FastAPI di AI Document Extractor & Text-to-SQL Agent." },
       { name: "Go & Gin", level: 3, category: "Backend", note: "GoBack (GORM, JWT) & Payment Webhooks (pgx, idempotensi, Midtrans)." },
@@ -144,6 +144,16 @@
         desc: "Backend aplikasi ticketing, termasuk modul shipping insurance. Dikerjakan di PT Solusi Integrasi Utama.",
         tech: ["NestJS", "TypeScript", "PostgreSQL"],
         link: "",
+      },
+      {
+        name: "Core Banking API dengan NestJS",
+        desc:
+          "Inti sistem bank kecil: nasabah, rekening, setor/tarik tunai, transfer, mutasi rekening, dan koreksi transaksi. " +
+          "Buku besar double-entry yang dijaga juga oleh PostgreSQL (jurnal wajib seimbang, tidak bisa diubah/dihapus, saldo tidak bisa minus). " +
+          "Idempotency key, penguncian baris berurutan anti-deadlock, limit transfer harian, maker-checker. " +
+          "100 transfer serentak ke rekening yang cukup untuk 20: tepat 20 berhasil. 43 tes, CI, load test 396 transfer/detik.",
+        tech: ["NestJS", "TypeScript", "PostgreSQL", "Docker"],
+        link: "https://github.com/dinulimann/core-banking-nestjs",
       },
       {
         name: "Portofolio Data Engineering",
@@ -529,7 +539,7 @@
     skills: [
       { note: "Used for the Payroll Management System (client: PT PELNI)." },
       { note: "Leave Management API: working days, leave balances, row locking, CI." }, {},
-      { note: "Backend of the ticketing application (client: PT PELNI)." },
+      { note: "Backend of the ticketing application (client: PT PELNI); Core Banking API (ledger, idempotency, concurrency)." },
       {}, { note: "FastAPI in the AI Document Extractor and Text-to-SQL Agent." },
       { note: "GoBack (GORM, JWT) and Payment Webhooks (pgx, idempotency, Midtrans)." },
       {},
@@ -562,6 +572,14 @@
       {
         name: "Ticketing Application for PT PELNI",
         desc: "Backend for a ticketing application, including a shipping insurance module. Built at PT Solusi Integrasi Utama.",
+      },
+      {
+        name: "Core Banking API with NestJS",
+        desc:
+          "The core of a small bank: customers, accounts, cash deposits and withdrawals, transfers, statements and corrections. " +
+          "A double-entry ledger that PostgreSQL guards too (journals must balance, cannot be edited or deleted, balances cannot go negative). " +
+          "Idempotency keys, deadlock-free row-lock ordering, daily transfer limits, maker-checker reversals. " +
+          "100 simultaneous transfers against an account that can afford 20: exactly 20 succeed. 43 tests, CI, load test at 396 transfers/s.",
       },
       {
         name: "Data Engineering Portfolio",
