@@ -104,7 +104,7 @@
       { name: "PHP & CodeIgniter", level: 5, category: "Backend", note: "Dipakai untuk Payroll Management System klien PT PELNI." },
       { name: "Laravel", level: 4, category: "Backend", note: "Leave Management API: hari kerja, saldo cuti, penguncian baris, CI." },
       { name: "Yii2", level: 3, category: "Backend" },
-      { name: "Node.js & NestJS", level: 4, category: "Backend", note: "Backend aplikasi ticketing klien PT PELNI; Core Banking API (ledger, idempotensi, konkurensi)." },
+      { name: "Node.js & NestJS", level: 4, category: "Backend", note: "Backend aplikasi ticketing klien PT PELNI; Core Banking API (ledger, idempotensi, konkurensi); Event Ticketing API (Redis, BullMQ, WebSocket)." },
       { name: "TypeScript", level: 4, category: "Backend" },
       { name: "Python (FastAPI, Django)", level: 3, category: "Backend", note: "FastAPI di AI Document Extractor & Text-to-SQL Agent." },
       { name: "Go & Gin", level: 3, category: "Backend", note: "GoBack (GORM, JWT) & Payment Webhooks (pgx, idempotensi, Midtrans)." },
@@ -154,6 +154,17 @@
           "100 transfer serentak ke rekening yang cukup untuk 20: tepat 20 berhasil. 43 tes, CI, load test 396 transfer/detik.",
         tech: ["NestJS", "TypeScript", "PostgreSQL", "Docker"],
         link: "https://github.com/dinulimann/core-banking-nestjs",
+      },
+      {
+        name: "Event Ticketing API dengan NestJS, Redis & BullMQ",
+        desc:
+          "Backend penjualan tiket konser saat semua orang datang di detik yang sama. " +
+          "Ruang tunggu virtual di Redis (Lua, first come first served, kuota pembeli), hold kursi 10 menit yang kedaluwarsa lewat delayed job BullMQ + sweeper, " +
+          "checkout idempoten per hold, tiket sekali pakai dengan kode check-digit, peta kursi realtime lewat WebSocket. " +
+          "Anti-oversell dijamin PostgreSQL (row lock, SKIP LOCKED, unique constraint, trigger). " +
+          "100 fans rebutan 2 kursi yang sama: tepat 1 menang. Load test 2.000 fans vs 1.000 kursi: terjual tepat 1.000, 0 error. 36 tes, CI.",
+        tech: ["NestJS", "TypeScript", "PostgreSQL", "Redis", "BullMQ", "WebSocket", "Docker"],
+        link: "https://github.com/dinulimann/event-ticketing-nestjs",
       },
       {
         name: "Portofolio Data Engineering",
@@ -539,7 +550,7 @@
     skills: [
       { note: "Used for the Payroll Management System (client: PT PELNI)." },
       { note: "Leave Management API: working days, leave balances, row locking, CI." }, {},
-      { note: "Backend of the ticketing application (client: PT PELNI); Core Banking API (ledger, idempotency, concurrency)." },
+      { note: "Backend of the ticketing application (client: PT PELNI); Core Banking API (ledger, idempotency, concurrency); Event Ticketing API (Redis, BullMQ, WebSocket)." },
       {}, { note: "FastAPI in the AI Document Extractor and Text-to-SQL Agent." },
       { note: "GoBack (GORM, JWT) and Payment Webhooks (pgx, idempotency, Midtrans)." },
       {},
@@ -580,6 +591,15 @@
           "A double-entry ledger that PostgreSQL guards too (journals must balance, cannot be edited or deleted, balances cannot go negative). " +
           "Idempotency keys, deadlock-free row-lock ordering, daily transfer limits, maker-checker reversals. " +
           "100 simultaneous transfers against an account that can afford 20: exactly 20 succeed. 43 tests, CI, load test at 396 transfers/s.",
+      },
+      {
+        name: "Event Ticketing API with NestJS, Redis & BullMQ",
+        desc:
+          "Backend for selling concert tickets when everybody shows up at the same second. " +
+          "A virtual waiting room in Redis (Lua, first come first served, a shopping cap), 10-minute seat holds that expire through BullMQ delayed jobs plus a sweeper, " +
+          "idempotent checkout per hold, single-use tickets with check-digit codes, and a live seat map over WebSocket. " +
+          "PostgreSQL guarantees no overselling (row locks, SKIP LOCKED, unique constraints, triggers). " +
+          "100 fans grab the same 2 seats: exactly 1 wins. Load test of 2,000 fans vs 1,000 seats: exactly 1,000 sold, 0 errors. 36 tests, CI.",
       },
       {
         name: "Data Engineering Portfolio",
