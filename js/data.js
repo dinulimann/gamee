@@ -167,6 +167,17 @@
         link: "https://github.com/dinulimann/event-ticketing-nestjs",
       },
       {
+        name: "Retail Data Platform — SQL Server + MySQL ke PostgreSQL",
+        desc:
+          "Platform data untuk jaringan retail fiktif: 11 toko di SQL Server dan toko online di MySQL disalin ke warehouse PostgreSQL tanpa kehilangan atau menggandakan baris. " +
+          "Ekstraksi inkremental rowversion dibatasi MIN_ACTIVE_ROWVERSION (tes membuktikan watermark naif kehilangan baris), CDC binlog MySQL, exactly-once per batch, rekonsiliasi baris per baris. " +
+          "Model dbt incremental yang terbukti sama dengan full rebuild, zona waktu WIB/WITA/WIT, histori SCD2. " +
+          "Monitoring Prometheus + Grafana, 14 alert dengan unit test, runbook per alert. " +
+          "7 insiden dilatih otomatis di CI (database mati, transaksi menggantung, binlog terhapus, crash, perubahan skema, deadlock) lengkap dengan RCA.",
+        tech: ["Python", "SQL Server", "MySQL", "PostgreSQL", "dbt", "Prometheus", "Grafana", "Docker"],
+        link: "https://github.com/dinulimann/retail-data-platform",
+      },
+      {
         name: "Portofolio Data Engineering",
         desc:
           "Tiga pipeline data end-to-end yang dibuat seperti sistem produksi skala kecil, lengkap dengan CI: " +
@@ -600,6 +611,15 @@
           "idempotent checkout per hold, single-use tickets with check-digit codes, and a live seat map over WebSocket. " +
           "PostgreSQL guarantees no overselling (row locks, SKIP LOCKED, unique constraints, triggers). " +
           "100 fans grab the same 2 seats: exactly 1 wins. Load test of 2,000 fans vs 1,000 seats: exactly 1,000 sold, 0 errors. 36 tests, CI.",
+      },
+      {
+        name: "Retail Data Platform — SQL Server + MySQL into PostgreSQL",
+        desc:
+          "A data platform for a fictional retail chain: 11 stores on SQL Server and an online shop on MySQL, copied into a PostgreSQL warehouse without losing or doubling a row. " +
+          "Rowversion extraction bounded by MIN_ACTIVE_ROWVERSION (a test proves the naive watermark loses rows), MySQL binlog CDC, exactly-once batches, row-by-row reconciliation. " +
+          "Incremental dbt models proven equal to a full rebuild, WIB/WITA/WIT business dates, type 2 history. " +
+          "Prometheus + Grafana monitoring, 14 unit-tested alerts, a runbook per alert. " +
+          "7 incidents rehearsed automatically in CI (database down, hung transaction, purged binlog, crash, schema change, deadlocks), each with an RCA.",
       },
       {
         name: "Data Engineering Portfolio",
